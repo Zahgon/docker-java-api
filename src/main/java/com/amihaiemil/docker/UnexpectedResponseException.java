@@ -65,10 +65,7 @@ public final class UnexpectedResponseException extends RuntimeException {
      * @param body The response's body.
      */
     // @checkstyle ParameterNumber (3 lines)
-    public UnexpectedResponseException(
-        final String endpoint, final int actualStatus,
-        final int expectedStatus, final JsonObject body
-    ) {
+    public UnexpectedResponseException(final String endpoint, final int actualStatus, final int expectedStatus, final JsonObject body) {
         this(endpoint, actualStatus, String.valueOf(expectedStatus), body);
     }
 
@@ -80,15 +77,9 @@ public final class UnexpectedResponseException extends RuntimeException {
      * @param body The response's body.
      */
     // @checkstyle ParameterNumber (3 lines)
-    public UnexpectedResponseException(
-        final String endpoint, final int actualStatus,
-        final String expectedStatus, final JsonObject body
-    ) {
-        super(String.format(
-            // @checkstyle LineLength (1 line)
-            "Expected status %s but got %s when calling %s. Response body was %s",
-            expectedStatus, actualStatus, endpoint, body.toString()
-        ));
+    public UnexpectedResponseException(final String endpoint, final int actualStatus, final String expectedStatus, final JsonObject body) {
+        super(String.format(// @checkstyle LineLength (1 line)
+        "Expected status %s but got %s when calling %s. Response body was %s", expectedStatus, actualStatus, endpoint, body.toString()));
         this.endpoint = endpoint;
         this.actualStatus = actualStatus;
         this.expectedStatus = expectedStatus;
@@ -100,7 +91,7 @@ public final class UnexpectedResponseException extends RuntimeException {
      * @return String.
      */
     public String endpoint() {
-        return this.endpoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +99,7 @@ public final class UnexpectedResponseException extends RuntimeException {
      * @return Integer HTTP status.
      */
     public int actualStatus() {
-        return this.actualStatus;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,7 +107,7 @@ public final class UnexpectedResponseException extends RuntimeException {
      * @return Integer HTTP status.
      */
     public String expectedStatus() {
-        return this.expectedStatus;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,6 +115,6 @@ public final class UnexpectedResponseException extends RuntimeException {
      * @return The body of the response.
      */
     public JsonObject payload() {
-        return this.payload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -53,9 +53,7 @@ final class ReadStream implements ResponseHandler<Reader> {
     }
 
     @Override
-    public Reader handleResponse(final HttpResponse httpResponse)
-        throws IOException {
-        final HttpResponse resp = this.other.handleResponse(httpResponse);
-        return new InputStreamReader(resp.getEntity().getContent());
+    public Reader handleResponse(final HttpResponse httpResponse) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

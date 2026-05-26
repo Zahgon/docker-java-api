@@ -46,6 +46,7 @@ import org.apache.http.protocol.HttpContext;
  * @since 0.0.4
  */
 abstract class HttpClientEnvelope implements HttpClient {
+
     /**
      * Actual HttpClient.
      */
@@ -61,69 +62,52 @@ abstract class HttpClientEnvelope implements HttpClient {
 
     @Override
     public HttpParams getParams() {
-        return this.enveloped.getParams();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  
+
     @Override
     public ClientConnectionManager getConnectionManager() {
-        return this.enveloped.getConnectionManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  
+
     @Override
-    public HttpResponse execute(final HttpUriRequest request)
-        throws IOException, ClientProtocolException {
-        return this.enveloped.execute(request);
+    public HttpResponse execute(final HttpUriRequest request) throws IOException, ClientProtocolException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  
+
     @Override
-    public HttpResponse execute(final HttpUriRequest request,
-        final HttpContext context)
-        throws IOException, ClientProtocolException {
-        return this.enveloped.execute(request, context);
+    public HttpResponse execute(final HttpUriRequest request, final HttpContext context) throws IOException, ClientProtocolException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  
+
     @Override
-    public HttpResponse execute(final HttpHost target,
-        final HttpRequest request)
-        throws IOException, ClientProtocolException {
-        return this.enveloped.execute(target, request);
+    public HttpResponse execute(final HttpHost target, final HttpRequest request) throws IOException, ClientProtocolException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  
+
     @Override
-    public HttpResponse execute(final HttpHost target,
-        final HttpRequest request, final HttpContext context)
-        throws IOException, ClientProtocolException {
-        return this.enveloped.execute(target, request, context);
+    public HttpResponse execute(final HttpHost target, final HttpRequest request, final HttpContext context) throws IOException, ClientProtocolException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  
+
     @Override
-    public <T> T execute(final HttpUriRequest request,
-        final ResponseHandler<? extends T> responseHandler)
-        throws IOException, ClientProtocolException {
-        return this.enveloped.execute(request, responseHandler);
+    public <T> T execute(final HttpUriRequest request, final ResponseHandler<? extends T> responseHandler) throws IOException, ClientProtocolException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  
+
     @Override
-    public <T> T execute(final HttpUriRequest request,
-        final ResponseHandler<? extends T> responseHandler,
-        final HttpContext context) throws IOException, ClientProtocolException {
-        return this.enveloped.execute(request, responseHandler, context);
+    public <T> T execute(final HttpUriRequest request, final ResponseHandler<? extends T> responseHandler, final HttpContext context) throws IOException, ClientProtocolException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  
+
     @Override
-    public <T> T execute(final HttpHost target, final HttpRequest request,
-        final ResponseHandler<? extends T> responseHandler)
-        throws IOException, ClientProtocolException {
-        return this.enveloped.execute(target, request, responseHandler);
+    public <T> T execute(final HttpHost target, final HttpRequest request, final ResponseHandler<? extends T> responseHandler) throws IOException, ClientProtocolException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  
+
     // @checkstyle ParameterNumber (2 lines)
     @Override
-    public <T> T execute(final HttpHost target, final HttpRequest request,
-        final ResponseHandler<? extends T> responseHandler,
-        final HttpContext context) throws IOException, ClientProtocolException {
-        return this.enveloped.execute(
-            target, request, responseHandler, context
-        );
+    public <T> T execute(final HttpHost target, final HttpRequest request, final ResponseHandler<? extends T> responseHandler, final HttpContext context) throws IOException, ClientProtocolException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

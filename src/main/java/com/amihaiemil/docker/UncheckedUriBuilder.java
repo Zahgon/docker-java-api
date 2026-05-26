@@ -38,34 +38,24 @@ import org.apache.http.client.utils.URIBuilder;
  * @since 0.0.1
  */
 final class UncheckedUriBuilder extends URIBuilder {
+
     /**
      * Ctor.
      * @param uri Base URI.
      * @throws IllegalArgumentException From {@link URI#create(String)}.
      * @throws NullPointerException From {@link URI#create(String)}.
      */
-    UncheckedUriBuilder(
-        final String uri
-    ) throws IllegalArgumentException, NullPointerException {
+    UncheckedUriBuilder(final String uri) throws IllegalArgumentException, NullPointerException {
         super(URI.create(uri));
     }
 
     @Override
-    public UncheckedUriBuilder addParameter(
-        final String name, final String value
-    ) {
-        super.addParameter(name, value);
-        return this;
+    public UncheckedUriBuilder addParameter(final String name, final String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public URI build() {
-        try {
-            return super.build();
-        } catch (final URISyntaxException ex) {
-            throw new IllegalStateException(
-                "Unexpected error while building a URI!", ex
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

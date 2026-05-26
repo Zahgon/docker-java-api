@@ -40,6 +40,7 @@ import org.apache.http.client.methods.HttpGet;
  * @since 0.0.3
  */
 final class ListedImages extends RtImages {
+
     /**
      * Image filters.
      */
@@ -64,47 +65,18 @@ final class ListedImages extends RtImages {
      * @param filters Image filter
      * @checkstyle ParameterNumber (2 lines)
      */
-    ListedImages(
-        final HttpClient client, final URI uri,
-        final Docker dkr, final Map<String, Iterable<String>> filters
-    ) {
+    ListedImages(final HttpClient client, final URI uri, final Docker dkr, final Map<String, Iterable<String>> filters) {
         super(client, uri, dkr);
         this.filters = filters;
     }
 
     @Override
     public Iterator<Image> iterator() {
-        final FilteredUriBuilder uri = new FilteredUriBuilder(
-            new UncheckedUriBuilder(
-                super.baseUri().toString().concat("/json")
-            ),
-            this.filters);
-        
-        return new ResourcesIterator<>(
-            super.client(),
-            new HttpGet(uri.build()),
-            img -> new RtImage(
-                img,
-                super.client(),
-                URI.create(
-                    super.baseUri().toString() + "/" + img.getString("Id")
-                ),
-                super.docker()
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Images filter(final Map<String, Iterable<String>> fltrs) {
-        final Map<String, Iterable<String>> merged = new HashMap<>(
-            this.filters
-        );
-        merged.putAll(fltrs);
-        return new ListedImages(
-            super.client(),
-            this.baseUri(),
-            this.docker(),
-            merged
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

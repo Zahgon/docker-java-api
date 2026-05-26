@@ -64,9 +64,7 @@ abstract class RtContainers implements Containers {
      * @param baseUri Base URI, ending with /containers.
      * @param dkr Docker where these Containers are from.
      */
-    RtContainers(
-        final HttpClient client, final URI baseUri, final Docker dkr
-    ) {
+    RtContainers(final HttpClient client, final URI baseUri, final Docker dkr) {
         this.client = client;
         this.baseUri = baseUri;
         this.docker = dkr;
@@ -74,81 +72,35 @@ abstract class RtContainers implements Containers {
 
     @Override
     public Container create(final String image) throws IOException {
-        return this.create(
-            "",
-            Json.createObjectBuilder()
-                .add("Image", image)
-                .build()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Container create(
-        final String name, final String image
-    ) throws IOException {
-        return this.create(
-            name,
-            Json.createObjectBuilder()
-                .add("Image", image)
-                .build()
-        );
+    public Container create(final String name, final String image) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Container create(final JsonObject container) throws IOException {
-        return this.create("", container);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Container create(
-        final String name, final JsonObject container
-    ) throws IOException {
-        final URI uri;
-        if(!name.isEmpty()) {
-            uri = new UncheckedUriBuilder(
-                this.baseUri.toString().concat("/create")
-            ).addParameter("name", name)
-                .build();
-        } else {
-            uri = new UncheckedUriBuilder(
-                this.baseUri.toString().concat("/create")
-            ).build();
-        }
-        final HttpPost post = new HttpPost(uri);
-        try {
-            post.setEntity(new StringEntity(container.toString()));
-            post.setHeader(new BasicHeader("Content-Type", "application/json"));
-            final JsonObject json = this.client.execute(
-                post,
-                new ReadJsonObject(
-                    new MatchStatus(post.getURI(), HttpStatus.SC_CREATED)
-                )
-            );
-            return new RtContainer(
-                new Merged(json, container),
-                this.client,
-                URI.create(
-                    this.baseUri.toString() + "/" + json.getString("Id")
-                ),
-                this.docker
-            );
-        } finally {
-            post.releaseConnection();
-        }
+    public Container create(final String name, final JsonObject container) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Docker docker() {
-        return this.docker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Get the (protected) HttpClient for subclasses.
      * @return HttpClient.
      */
     HttpClient client() {
-        return this.client;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,7 +108,7 @@ abstract class RtContainers implements Containers {
      * @return URI.
      */
     URI baseUri() {
-        return this.baseUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,15 +119,6 @@ abstract class RtContainers implements Containers {
      */
     @Override
     public Container get(final String containerId) {
-        return new RtContainer(
-            Json.createObjectBuilder()
-                .add("Id", containerId)
-                .build(),
-            this.client,
-            URI.create(
-                this.baseUri.toString() + "/" + containerId
-            ),
-            this.docker
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

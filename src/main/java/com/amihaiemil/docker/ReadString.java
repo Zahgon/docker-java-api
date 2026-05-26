@@ -52,10 +52,7 @@ final class ReadString implements ResponseHandler<String> {
     }
 
     @Override
-    public String handleResponse(final HttpResponse httpResponse)
-        throws IOException {
-        final HttpResponse resp = this.other.handleResponse(httpResponse);
-        return EntityUtils.toString(resp.getEntity());
+    public String handleResponse(final HttpResponse httpResponse) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

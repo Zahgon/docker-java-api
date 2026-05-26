@@ -31,7 +31,6 @@ import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.utils.URIBuilder;
-
 import javax.json.Json;
 import javax.json.JsonObject;
 import javax.json.JsonReader;
@@ -54,6 +53,7 @@ import java.util.stream.Stream;
  * @since 0.0.13
  */
 final class RtEvents implements Events {
+
     /**
      * Events filters.
      */
@@ -105,12 +105,7 @@ final class RtEvents implements Events {
      * @param until Until timestamp.
      * @checkstyle ParameterNumber (2 lines)
      */
-    RtEvents(
-        final HttpClient client, final URI baseUri, final Docker dkr,
-        final Map<String, Iterable<String>> filters,
-        final LocalDateTime since,
-        final LocalDateTime until
-    ) {
+    RtEvents(final HttpClient client, final URI baseUri, final Docker dkr, final Map<String, Iterable<String>> filters, final LocalDateTime since, final LocalDateTime until) {
         this.client = client;
         this.baseUri = baseUri;
         this.docker = dkr;
@@ -121,44 +116,17 @@ final class RtEvents implements Events {
 
     @Override
     public Events since(final LocalDateTime timestamp) {
-        return new RtEvents(
-            this.client,
-            this.baseUri,
-            this.docker,
-            this.filters,
-            timestamp,
-            this.until
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Events until(final LocalDateTime timestamp) {
-        return new RtEvents(
-            this.client,
-            this.baseUri,
-            this.docker,
-            this.filters,
-            this.since,
-            timestamp
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Events filter(
-        final Supplier<Map<String, Iterable<String>>> filter
-    ) {
-        final Map<String, Iterable<String>> merged = new HashMap<>(
-            this.filters
-        );
-        merged.putAll(filter.get());
-        return new RtEvents(
-            this.client,
-            this.baseUri,
-            this.docker,
-            merged,
-            this.since,
-            this.until
-        );
+    public Events filter(final Supplier<Map<String, Iterable<String>>> filter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -174,63 +142,13 @@ final class RtEvents implements Events {
      * @throws UnexpectedResponseException If the response status is not 200.
      */
     @Override
-    public Stream<JsonObject> monitor()
-        throws IOException, UnexpectedResponseException {
-        final HttpGet monitor = new HttpGet(this.buildMonitorUri());
-        final HttpResponse response = this.client.execute(monitor);
-        final int actual = response.getStatusLine().getStatusCode();
-        if(actual != HttpStatus.SC_OK) {
-            throw new UnexpectedResponseException(
-                this.buildMonitorUri().toString(),
-                actual, HttpStatus.SC_OK,
-                Json.createObjectBuilder().build()
-            );
-        } else {
-            final InputStream content = response.getEntity().getContent();
-            final Stream<JsonObject> stream = Stream.generate(
-                () -> {
-                    JsonObject read = null;
-                    try {
-                        final byte[] tmp = new byte[4096];
-                        while (content.read(tmp) != -1) {
-                            try {
-                                final JsonReader reader = Json.createReader(
-                                    new ByteArrayInputStream(tmp)
-                                );
-                                read = reader.readObject();
-                                break;
-                            //@checkstyle IllegalCatch (1 line)
-                            } catch (final Exception exception) {
-                                //Couldn't parse byte[] to Json,
-                                //try to read more bytes.
-                            }
-                        }
-                    } catch (final IOException ex) {
-                        throw new IllegalStateException(
-                            "IOException when reading streamed JsonObjects!"
-                        );
-                    }
-                    return read;
-                }
-            ).onClose(
-                () -> {
-                    try {
-                        ((CloseableHttpResponse) response).close();
-                    } catch (final IOException ex) {
-                        //There is a bug in Apache HTTPClient, when closing
-                        //an infinite InputStream: IOException is thrown
-                        //because the client still tries to read the remainder
-                        // of the closed Stream. We should ignore this case.
-                    }
-                }
-            );
-            return stream;
-        }
+    public Stream<JsonObject> monitor() throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Docker docker() {
-        return this.docker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -240,33 +158,14 @@ final class RtEvents implements Events {
      * @return URI.
      */
     private URI buildMonitorUri() {
-        final URIBuilder uriBuilder = new UncheckedUriBuilder(
-                this.baseUri.toString()
-        );
+        final URIBuilder uriBuilder = new UncheckedUriBuilder(this.baseUri.toString());
         if (this.since != null) {
-            uriBuilder.addParameter(
-                "since",
-                String.valueOf(
-                    ZonedDateTime.of(
-                        this.since, ZoneId.systemDefault()
-                    ).toInstant().toEpochMilli()
-                )
-            );
+            uriBuilder.addParameter("since", String.valueOf(ZonedDateTime.of(this.since, ZoneId.systemDefault()).toInstant().toEpochMilli()));
         }
         if (this.until != null) {
-            uriBuilder.addParameter(
-                "until",
-                String.valueOf(
-                    ZonedDateTime.of(
-                        this.until, ZoneId.systemDefault()
-                    ).toInstant().toEpochMilli()
-                )
-            );
+            uriBuilder.addParameter("until", String.valueOf(ZonedDateTime.of(this.until, ZoneId.systemDefault()).toInstant().toEpochMilli()));
         }
-        final FilteredUriBuilder uri = new FilteredUriBuilder(
-            uriBuilder,
-            this.filters
-        );
+        final FilteredUriBuilder uri = new FilteredUriBuilder(uriBuilder, this.filters);
         return uri.build();
     }
 }

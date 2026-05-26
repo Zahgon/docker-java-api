@@ -50,7 +50,7 @@ import javax.json.JsonValue;
  *  should call the inspect() method.
  */
 abstract class JsonResource implements JsonObject {
-    
+
     /**
      * The JsonObject resource in question.
      */
@@ -63,7 +63,7 @@ abstract class JsonResource implements JsonObject {
     JsonResource(final Supplier<JsonObject> resource) {
         this(resource.get());
     }
-    
+
     /**
      * Ctor.
      * @param resource The JsonObject resource in question.
@@ -71,147 +71,139 @@ abstract class JsonResource implements JsonObject {
     JsonResource(final JsonObject resource) {
         this.resource = resource;
     }
-    
+
     @Override
     public final JsonArray getJsonArray(final String name) {
-        return this.resource.getJsonArray(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final JsonObject getJsonObject(final String name) {
-        return this.resource.getJsonObject(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final JsonNumber getJsonNumber(final String name) {
-        return this.resource.getJsonNumber(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final JsonString getJsonString(final String name) {
-        return this.resource.getJsonString(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String getString(final String name) {
-        return this.resource.getString(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public final String getString(final String name, 
-        final String defaultValue
-    ) {
-        return this.resource.getString(name, defaultValue);
+    public final String getString(final String name, final String defaultValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int getInt(final String name) {
-        return this.resource.getInt(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int getInt(final String name, final int defaultValue) {
-        return this.resource.getInt(name, defaultValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean getBoolean(final String name) {
-        return this.resource.getBoolean(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public final boolean getBoolean(final String name, 
-        final boolean defaultValue
-    ) {
-        return this.resource.getBoolean(name, defaultValue);
+    public final boolean getBoolean(final String name, final boolean defaultValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean isNull(final String name) {
-        return this.resource.isNull(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final ValueType getValueType() {
-        return this.resource.getValueType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int size() {
-        return this.resource.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean isEmpty() {
-        return this.resource.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean containsKey(final Object key) {
-        return this.resource.containsKey(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean containsValue(final Object value) {
-        return this.resource.containsValue(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final JsonValue get(final Object key) {
-        return this.resource.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final JsonValue put(final String key, final JsonValue value) {
-        return this.resource.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final JsonValue remove(final Object key) {
-        return this.resource.remove(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public final void putAll(
-        final Map<? extends String, ? extends JsonValue> map
-    ) {
-        this.resource.putAll(map);
+    public final void putAll(final Map<? extends String, ? extends JsonValue> map) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final void clear() {
-        this.resource.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Set<String> keySet() {
-        return this.resource.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Collection<JsonValue> values() {
-        return this.resource.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Set<Entry<String, JsonValue>> entrySet() {
-        return this.resource.entrySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String toString() {
-        return this.resource.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public final boolean equals(final Object other) {
-        return this.resource.equals(other);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final int hashCode() {
-        int hash = 5;
-        hash = 89 * hash + Objects.hashCode(this.resource);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -52,6 +52,6 @@ final class RtInfo extends JsonResource implements Info {
 
     @Override
     public Docker docker() {
-        return this.docker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

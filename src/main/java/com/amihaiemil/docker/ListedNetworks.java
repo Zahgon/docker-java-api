@@ -29,7 +29,6 @@ import java.net.URI;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-
 import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.HttpGet;
 
@@ -65,50 +64,18 @@ final class ListedNetworks extends RtNetworks {
      * @param filters The filters to be applied.
      * @checkstyle ParameterNumber (10 lines)
      */
-    ListedNetworks(final HttpClient client, final URI uri, final Docker dkr,
-        final Map<String, Iterable<String>> filters) {
+    ListedNetworks(final HttpClient client, final URI uri, final Docker dkr, final Map<String, Iterable<String>> filters) {
         super(client, uri, dkr);
         this.filters = filters;
     }
 
     @Override
     public Iterator<Network> iterator() {
-        final FilteredUriBuilder uri = new FilteredUriBuilder(
-            new UncheckedUriBuilder(
-                super.baseUri().toString()
-            ),
-            this.filters
-        );
-        return new ResourcesIterator<>(
-            super.client(),
-            new HttpGet(
-                uri.build()
-            ),
-            network -> new RtNetwork(
-                network,
-                super.client(),
-                URI.create(
-                    String.format("%s/%s",
-                        super.baseUri().toString(),
-                        network.getString("Id")
-                    )
-                ),
-                super.docker()
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Networks filter(final Map<String, Iterable<String>> fltrs) {
-        final Map<String, Iterable<String>> merged = new HashMap<>(
-            this.filters
-        );
-        merged.putAll(fltrs);
-        return new ListedNetworks(
-            super.client(),
-            this.baseUri(),
-            this.docker(),
-            merged
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

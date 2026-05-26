@@ -50,7 +50,7 @@ final class PluginPrivilege extends JsonResource {
      * @return Privilege's name.
      */
     public String name() {
-        return this.getString("Name");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +58,7 @@ final class PluginPrivilege extends JsonResource {
      * @return Privilege's description.
      */
     public String description() {
-        return this.getString("Description");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,10 +66,6 @@ final class PluginPrivilege extends JsonResource {
      * @return List of Privilege's values.
      */
     public Collection<String> value() {
-        return this.getJsonArray("Value")
-            .getValuesAs(JsonString.class)
-            .stream()
-            .map(JsonString::getString)
-            .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

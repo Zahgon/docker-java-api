@@ -56,27 +56,12 @@ final class ResourcesIterator<T extends JsonObject> implements Iterator<T> {
      * @param mapper Function which should map the received JsonObject
      *  to the specified resource.
      */
-    ResourcesIterator(
-        final HttpClient client, final HttpGet request,
-        final Function<JsonObject, T> mapper
-    ) {
+    ResourcesIterator(final HttpClient client, final HttpGet request, final Function<JsonObject, T> mapper) {
         try {
-            final JsonArray array = client.execute(
-                request,
-                new ReadJsonArray(
-                    new MatchStatus(request.getURI(), HttpStatus.SC_OK)
-                )
-            );
-            this.resources = array.stream()
-                .map(json -> (JsonObject) json)
-                .map(
-                    json -> mapper.apply(json)
-                ).collect(Collectors.toList())
-                .iterator();
+            final JsonArray array = client.execute(request, new ReadJsonArray(new MatchStatus(request.getURI(), HttpStatus.SC_OK)));
+            this.resources = array.stream().map(json -> (JsonObject) json).map(json -> mapper.apply(json)).collect(Collectors.toList()).iterator();
         } catch (final IOException ex) {
-            throw new IllegalStateException(
-                "IOException when calling " + request.getURI().toString(), ex
-            );
+            throw new IllegalStateException("IOException when calling " + request.getURI().toString(), ex);
         } finally {
             request.releaseConnection();
         }
@@ -84,11 +69,11 @@ final class ResourcesIterator<T extends JsonObject> implements Iterator<T> {
 
     @Override
     public boolean hasNext() {
-        return this.resources.hasNext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T next() {
-        return this.resources.next();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

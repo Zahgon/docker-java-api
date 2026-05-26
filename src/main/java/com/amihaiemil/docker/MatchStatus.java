@@ -27,7 +27,6 @@ package com.amihaiemil.docker;
 
 import org.apache.http.HttpResponse;
 import org.apache.http.client.ResponseHandler;
-
 import java.net.URI;
 import java.util.Arrays;
 import java.util.List;
@@ -67,7 +66,7 @@ final class MatchStatus implements ResponseHandler<HttpResponse> {
      * @param expected Expected a iterable Http status code.
      */
     MatchStatus(final URI called, final Integer... expected) {
-       this(called, Arrays.asList(expected));
+        this(called, Arrays.asList(expected));
     }
 
     /**
@@ -82,18 +81,6 @@ final class MatchStatus implements ResponseHandler<HttpResponse> {
 
     @Override
     public HttpResponse handleResponse(final HttpResponse response) {
-        final int actual = response.getStatusLine().getStatusCode();
-        for(final Integer statusCode: this.expected){
-            if(statusCode == actual) {
-                return response;
-            }
-        }
-        String codes = this.expected.stream()
-            .map(Object::toString)
-            .collect(Collectors.joining(" "));
-        throw new UnexpectedResponseException(
-            this.called.toString(), actual,
-            codes, new PayloadOf(response)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

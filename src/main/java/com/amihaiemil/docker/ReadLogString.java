@@ -32,7 +32,6 @@ import org.apache.http.entity.ContentType;
 import org.apache.http.protocol.HTTP;
 import org.apache.http.util.Args;
 import org.apache.http.util.CharArrayBuffer;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -61,10 +60,8 @@ final class ReadLogString implements ResponseHandler<String> {
     }
 
     @Override
-    public String handleResponse(final HttpResponse httpResponse)
-            throws IOException {
-        final HttpResponse resp = this.other.handleResponse(httpResponse);
-        return this.toString(resp.getEntity());
+    public String handleResponse(final HttpResponse httpResponse) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,15 +89,10 @@ final class ReadLogString implements ResponseHandler<String> {
      */
     private String toString(final HttpEntity entity) throws IOException {
         final InputStream instream = entity.getContent();
-        final CharArrayBuffer buffer = new CharArrayBuffer(
-                this.getCapacity(entity)
-        );
+        final CharArrayBuffer buffer = new CharArrayBuffer(this.getCapacity(entity));
         if (instream != null) {
             try {
-                final Reader reader = new InputStreamReader(
-                        instream,
-                        this.getCharset(ContentType.get(entity))
-                );
+                final Reader reader = new InputStreamReader(instream, this.getCharset(ContentType.get(entity)));
                 this.read(buffer, reader);
             } finally {
                 instream.close();
@@ -130,8 +122,7 @@ final class ReadLogString implements ResponseHandler<String> {
      * @param reader Reader for read message.
      * @throws IOException if the entity cannot be read
      */
-    private void read(final CharArrayBuffer buffer,
-                      final Reader reader) throws IOException {
+    private void read(final CharArrayBuffer buffer, final Reader reader) throws IOException {
         char[] controlChars = new char[8];
         int len;
         while (reader.read(controlChars) != -1) {
@@ -163,8 +154,7 @@ final class ReadLogString implements ResponseHandler<String> {
      * @return Capacity.
      */
     private int getCapacity(final HttpEntity entity) {
-        Args.check(entity.getContentLength() <= Integer.MAX_VALUE,
-                "HTTP entity too large to be buffered in memory");
+        Args.check(entity.getContentLength() <= Integer.MAX_VALUE, "HTTP entity too large to be buffered in memory");
         int capacity = (int) entity.getContentLength();
         if (capacity < 0) {
             capacity = 4096;
@@ -185,8 +175,7 @@ final class ReadLogString implements ResponseHandler<String> {
         if (contentType != null) {
             charset = contentType.getCharset();
             if (charset == null) {
-                ContentType defaultContentType =
-                        ContentType.getByMimeType(contentType.getMimeType());
+                ContentType defaultContentType = ContentType.getByMimeType(contentType.getMimeType());
                 if (defaultContentType != null) {
                     charset = defaultContentType.getCharset();
                 } else {
@@ -194,7 +183,6 @@ final class ReadLogString implements ResponseHandler<String> {
                 }
             }
         }
-
         if (charset == null) {
             charset = HTTP.DEF_CONTENT_CHARSET;
         }
@@ -218,11 +206,6 @@ final class ReadLogString implements ResponseHandler<String> {
      * @return Long uint32.
      */
     private long getUInt(final char[] bytes) {
-        return this.byteAsULong(bytes[7])
-                | (this.byteAsULong(bytes[6]) << 8)
-                | (this.byteAsULong(bytes[5]) << 16)
-                | (this.byteAsULong(bytes[4]) << 24);
+        return this.byteAsULong(bytes[7]) | (this.byteAsULong(bytes[6]) << 8) | (this.byteAsULong(bytes[5]) << 16) | (this.byteAsULong(bytes[4]) << 24);
     }
-
-
 }

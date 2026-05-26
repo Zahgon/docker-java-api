@@ -62,10 +62,7 @@ final class RtVolume extends JsonResource implements Volume {
      * @param dkr The docker entry point.
      * @checkstyle ParameterNumber (5 lines)
      */
-    RtVolume(
-            final JsonObject rep, final HttpClient client,
-            final URI uri, final Docker dkr
-    ) {
+    RtVolume(final JsonObject rep, final HttpClient client, final URI uri, final Docker dkr) {
         super(rep);
         this.client = client;
         this.baseUri = uri;
@@ -73,33 +70,17 @@ final class RtVolume extends JsonResource implements Volume {
     }
 
     @Override
-    public JsonObject inspect()
-        throws IOException, UnexpectedResponseException {
-        return new Inspection(this.client, this.baseUri.toString());
+    public JsonObject inspect() throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() throws IOException, UnexpectedResponseException {
-        this.remove(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void remove(final boolean force)
-        throws IOException, UnexpectedResponseException {
-        final UncheckedUriBuilder uri = new UncheckedUriBuilder(
-            this.baseUri.toString()
-        );
-        uri.addParameter("force", String.valueOf(force));
-        final HttpDelete delete = new HttpDelete(
-            uri.build()
-        );
-        try {
-            this.client.execute(
-                delete,
-                new MatchStatus(delete.getURI(), HttpStatus.SC_OK)
-            );
-        } finally {
-            delete.releaseConnection();
-        }
+    public void remove(final boolean force) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

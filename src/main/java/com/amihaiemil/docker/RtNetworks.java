@@ -44,6 +44,7 @@ import org.apache.http.entity.StringEntity;
  * @since 0.0.4
  */
 abstract class RtNetworks implements Networks {
+
     /**
      * Apache HttpClient which sends the requests.
      */
@@ -72,38 +73,23 @@ abstract class RtNetworks implements Networks {
     }
 
     @Override
-    public Network create(final String name)
-        throws IOException, UnexpectedResponseException {
-        return this.create(name, Json.createObjectBuilder().build());
+    public Network create(final String name) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Network create(final String name, final JsonObject filters)
-        throws IOException, UnexpectedResponseException {
-        final JsonObjectBuilder json = Json.createObjectBuilder();
-        json.add("Name", name);
-        filters.forEach(json::add);
-        return this.createNetwork(json);
+    public Network create(final String name, final JsonObject filters) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void prune() throws IOException, UnexpectedResponseException {
-        final HttpPost prune = new HttpPost(
-            this.baseUri.toString().concat("/prune")
-        );
-        try {
-            this.client.execute(
-                prune,
-                new MatchStatus(prune.getURI(), HttpStatus.SC_OK)
-            );
-        } finally {
-            prune.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Docker docker() {
-        return this.docker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +97,7 @@ abstract class RtNetworks implements Networks {
      * @return HttpClient.
      */
     HttpClient client() {
-        return this.client;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,7 +105,7 @@ abstract class RtNetworks implements Networks {
      * @return URI.
      */
     URI baseUri() {
-        return this.baseUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,40 +114,15 @@ abstract class RtNetworks implements Networks {
      * @return The created Network.
      * @throws IOException If something goes wrong.
      */
-    private Network createNetwork(final JsonObjectBuilder json)
-        throws IOException {
-        final HttpPost create =
-            new HttpPost(
-                String.format("%s/%s", this.baseUri.toString(), "create")
-            );
+    private Network createNetwork(final JsonObjectBuilder json) throws IOException {
+        final HttpPost create = new HttpPost(String.format("%s/%s", this.baseUri.toString(), "create"));
         try {
-            create.setEntity(
-                new StringEntity(
-                    json.build().toString(), ContentType.APPLICATION_JSON
-                )
-            );
-            final JsonObject createResult = this.client.execute(
-                create,
-                new ReadJsonObject(
-                    new MatchStatus(
-                        create.getURI(),
-                        HttpStatus.SC_CREATED
-                    )
-                )
-            );
+            create.setEntity(new StringEntity(json.build().toString(), ContentType.APPLICATION_JSON));
+            final JsonObject createResult = this.client.execute(create, new ReadJsonObject(new MatchStatus(create.getURI(), HttpStatus.SC_CREATED)));
             if (!createResult.isEmpty()) {
-                return new RtNetwork(createResult,
-                    this.client,
-                    URI.create(
-                        String.format("%s/%s", this.baseUri.toString(),
-                            createResult.getString("Id"))
-                    ),
-                    this.docker
-                );
+                return new RtNetwork(createResult, this.client, URI.create(String.format("%s/%s", this.baseUri.toString(), createResult.getString("Id"))), this.docker);
             } else {
-                throw new IOException(
-                    "Got empty response from Networks.create() method"
-                );
+                throw new IOException("Got empty response from Networks.create() method");
             }
         } finally {
             create.releaseConnection();

@@ -23,7 +23,6 @@
  * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
  * POSSIBILITY OF SUCH DAMAGE.
  */
-
 package com.amihaiemil.docker;
 
 import java.nio.charset.StandardCharsets;
@@ -49,8 +48,9 @@ import javax.json.Json;
  * @since 0.0.4
  */
 public final class IdentityToken implements Auth {
+
     /**
-     * Base64-encoded JSON structure holding the identity token. 
+     * Base64-encoded JSON structure holding the identity token.
      */
     private final Supplier<String> value;
 
@@ -59,20 +59,16 @@ public final class IdentityToken implements Auth {
      * @param value The token's value
      */
     public IdentityToken(final String value) {
-        this.value = () -> Base64.getEncoder().encodeToString(
-            Json.createObjectBuilder().add("identitytoken", value)
-                .build().toString()
-                .getBytes(StandardCharsets.UTF_8)
-        );
+        this.value = () -> Base64.getEncoder().encodeToString(Json.createObjectBuilder().add("identitytoken", value).build().toString().getBytes(StandardCharsets.UTF_8));
     }
 
     @Override
     public String headerName() {
-        return "X-Registry-Auth";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String encoded() {
-        return this.value.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

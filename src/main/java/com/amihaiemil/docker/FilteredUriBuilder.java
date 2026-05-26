@@ -48,33 +48,25 @@ final class FilteredUriBuilder extends URIBuilder {
      */
     private final URIBuilder origin;
 
-
     /**
      * Constructor.
      *
      * @param builder Wrapped builder.
      * @param filters Filters.
      */
-    FilteredUriBuilder(final URIBuilder builder,
-        final Map<String, Iterable<String>> filters){
+    FilteredUriBuilder(final URIBuilder builder, final Map<String, Iterable<String>> filters) {
         this.origin = builder;
         this.addFilters(filters);
     }
 
     @Override
     public URI build() {
-        try {
-            return this.origin.build();
-        } catch (final URISyntaxException ex) {
-            throw new IllegalStateException(
-                "Unexpected error while building a URI!", ex
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<NameValuePair> getQueryParams() {
-        return this.origin.getQueryParams();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,16 +76,12 @@ final class FilteredUriBuilder extends URIBuilder {
     private void addFilters(final Map<String, Iterable<String>> filters) {
         if (filters != null && !filters.isEmpty()) {
             final JsonObjectBuilder json = Json.createObjectBuilder();
-            filters.forEach(
-                (name, values) -> {
-                    final JsonArrayBuilder array = Json.createArrayBuilder();
-                    values.forEach(array::add);
-                    json.add(name, array);
-                }
-            );
+            filters.forEach((name, values) -> {
+                final JsonArrayBuilder array = Json.createArrayBuilder();
+                values.forEach(array::add);
+                json.add(name, array);
+            });
             this.origin.addParameter("filters", json.build().toString());
         }
-
-
     }
 }

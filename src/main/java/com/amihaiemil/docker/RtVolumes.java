@@ -43,6 +43,7 @@ import org.apache.http.entity.StringEntity;
  * @since 0.0.6
  */
 abstract class RtVolumes implements Volumes {
+
     /**
      * Apache HttpClient which sends the requests.
      */
@@ -72,37 +73,22 @@ abstract class RtVolumes implements Volumes {
 
     @Override
     public void prune() throws IOException, UnexpectedResponseException {
-        final HttpPost prune = new HttpPost(
-            this.baseUri.toString().concat("/prune")
-        );
-        try {
-            this.client.execute(
-                prune,
-                new MatchStatus(prune.getURI(), HttpStatus.SC_OK)
-            );
-        } finally {
-            prune.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Volume create(final String name)
-        throws IOException, UnexpectedResponseException {
-        return this.create(name, Json.createObjectBuilder().build());
+    public Volume create(final String name) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Volume create(final String name, final JsonObject parameters)
-        throws IOException, UnexpectedResponseException {
-        JsonObjectBuilder json = Json.createObjectBuilder();
-        json.add("Name", name);
-        parameters.forEach(json::add);
-        return this.createVolume(json);
+    public Volume create(final String name, final JsonObject parameters) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Docker docker() {
-        return this.docker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,7 +96,7 @@ abstract class RtVolumes implements Volumes {
      * @return HttpClient.
      */
     HttpClient client() {
-        return this.client;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,7 +104,7 @@ abstract class RtVolumes implements Volumes {
      * @return URI.
      */
     URI baseUri() {
-        return this.baseUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,40 +113,15 @@ abstract class RtVolumes implements Volumes {
      * @return The created Volume.
      * @throws IOException If something goes wrong.
      */
-    private Volume createVolume(final JsonObjectBuilder json)
-        throws IOException {
-        final HttpPost create =
-            new HttpPost(
-                String.format("%s/%s", this.baseUri.toString(), "create")
-            );
+    private Volume createVolume(final JsonObjectBuilder json) throws IOException {
+        final HttpPost create = new HttpPost(String.format("%s/%s", this.baseUri.toString(), "create"));
         try {
-            create.setEntity(
-                new StringEntity(
-                    json.build().toString(), ContentType.APPLICATION_JSON
-                )
-            );
-            final JsonObject createResult = this.client.execute(
-                create,
-                new ReadJsonObject(
-                    new MatchStatus(
-                        create.getURI(),
-                        HttpStatus.SC_CREATED
-                    )
-                )
-            );
+            create.setEntity(new StringEntity(json.build().toString(), ContentType.APPLICATION_JSON));
+            final JsonObject createResult = this.client.execute(create, new ReadJsonObject(new MatchStatus(create.getURI(), HttpStatus.SC_CREATED)));
             if (!createResult.isEmpty()) {
-                return new RtVolume(createResult,
-                    this.client,
-                    URI.create(
-                        String.format("%s/%s", this.baseUri.toString(),
-                            createResult.getString("Name"))
-                    ),
-                    this.docker
-                );
+                return new RtVolume(createResult, this.client, URI.create(String.format("%s/%s", this.baseUri.toString(), createResult.getString("Name"))), this.docker);
             } else {
-                throw new IOException(
-                    "Got empty response from Volumes.create() method"
-                );
+                throw new IOException("Got empty response from Volumes.create() method");
             }
         } finally {
             create.releaseConnection();

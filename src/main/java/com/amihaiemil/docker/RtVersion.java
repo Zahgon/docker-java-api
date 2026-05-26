@@ -28,7 +28,6 @@ package com.amihaiemil.docker;
 import org.apache.http.HttpStatus;
 import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.HttpGet;
-
 import javax.json.JsonObject;
 import java.io.IOException;
 import java.net.URI;
@@ -52,11 +51,7 @@ final class RtVersion extends JsonResource implements Version {
      * @param dkr Parent Docker.
      * @throws IOException If an I/O error occurs.
      */
-    RtVersion(
-        final HttpClient client,
-        final URI uri,
-        final Docker dkr
-    ) throws IOException {
+    RtVersion(final HttpClient client, final URI uri, final Docker dkr) throws IOException {
         super(fetch(client, uri));
         this.docker = dkr;
     }
@@ -69,16 +64,10 @@ final class RtVersion extends JsonResource implements Version {
      * @throws UnexpectedResponseException If Docker's response code is not 200.
      * @throws IOException If an I/O error occurs.
      */
-    private static JsonObject fetch(final HttpClient client, final URI uri)
-        throws UnexpectedResponseException, IOException {
+    private static JsonObject fetch(final HttpClient client, final URI uri) throws UnexpectedResponseException, IOException {
         final HttpGet version = new HttpGet(uri);
         try {
-            return client.execute(
-                version,
-                new ReadJsonObject(
-                    new MatchStatus(version.getURI(), HttpStatus.SC_OK)
-                )
-            );
+            return client.execute(version, new ReadJsonObject(new MatchStatus(version.getURI(), HttpStatus.SC_OK)));
         } finally {
             version.releaseConnection();
         }
@@ -90,7 +79,7 @@ final class RtVersion extends JsonResource implements Version {
      */
     @Override
     public String version() {
-        return this.getString("Version");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,7 +88,7 @@ final class RtVersion extends JsonResource implements Version {
      */
     @Override
     public String platformName() {
-        return this.getJsonObject("Platform").getString("Name");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +97,7 @@ final class RtVersion extends JsonResource implements Version {
      */
     @Override
     public String apiVersion() {
-        return this.getString("ApiVersion");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,7 +106,7 @@ final class RtVersion extends JsonResource implements Version {
      */
     @Override
     public String minApiVersion() {
-        return this.getString("MinAPIVersion");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,7 +115,7 @@ final class RtVersion extends JsonResource implements Version {
      */
     @Override
     public String osName() {
-        return this.getString("Os");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +124,7 @@ final class RtVersion extends JsonResource implements Version {
      */
     @Override
     public String arch() {
-        return this.getString("Arch");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,11 +133,11 @@ final class RtVersion extends JsonResource implements Version {
      */
     @Override
     public boolean experimental() {
-        return this.getBoolean("Experimental");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Docker docker() {
-        return this.docker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -49,6 +49,7 @@ import org.apache.http.entity.StringEntity;
  * @since 0.0.1
  */
 abstract class RtImages implements Images {
+
     /**
      * Apache HttpClient which sends the requests.
      */
@@ -78,133 +79,33 @@ abstract class RtImages implements Images {
     }
 
     @Override
-    public Image pull(
-        final String name, final String tag
-    ) throws IOException, UnexpectedResponseException {
-        final HttpPost create  = new HttpPost(
-            new UncheckedUriBuilder(this.baseUri.toString().concat("/create"))
-                .addParameter("fromImage", name)
-                .addParameter("tag", tag)
-                .build()
-        );
-        try {
-            this.client.execute(
-                create,
-                new MatchStatus(create.getURI(), HttpStatus.SC_OK)
-            );
-            return new RtImage(
-                Json.createObjectBuilder().add("Name", name).build(),
-                this.client,
-                URI.create(
-                    this.baseUri.toString() + "/" + name
-                ),
-                this.docker
-            );
-        } finally {
-            create.releaseConnection();
-        }
+    public Image pull(final String name, final String tag) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Image importImage(
-        final URL source, final String repo
-    ) throws IOException, UnexpectedResponseException {
-        final HttpPost create  = new HttpPost(
-            new UncheckedUriBuilder(this.baseUri.toString().concat("/create"))
-                .addParameter("fromSrc", source.toString())
-                .addParameter("repo", repo)
-                .build()
-        );
-        try {
-            this.client.execute(
-                create,
-                new MatchStatus(create.getURI(), HttpStatus.SC_OK)
-            );
-            return new RtImage(
-                Json.createObjectBuilder().add("Name", repo).build(),
-                this.client,
-                URI.create(
-                    String.format("%s/%s", this.baseUri.toString(), repo)
-                ),
-                this.docker
-            );
-        } finally {
-            create.releaseConnection();
-        }
+    public Image importImage(final URL source, final String repo) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Images importFromTar(
-        final String file) throws IOException, UnexpectedResponseException {
-        final HttpPost load  = new HttpPost(
-            new UncheckedUriBuilder(this.baseUri.toString().concat("/load"))
-                .build()
-        );
-        try {
-            load.setEntity(
-                new StringEntity(
-                    new String(
-                        Files.readAllBytes(Paths.get(file))
-                    ),
-                    ContentType.DEFAULT_BINARY
-                )
-            );
-            this.client.execute(
-                load,
-                new MatchStatus(load.getURI(), HttpStatus.SC_OK)
-            );
-        } finally {
-            load.releaseConnection();
-        }
-        return this;
+    public Images importFromTar(final String file) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void prune() throws IOException, UnexpectedResponseException {
-        final HttpPost prune = new HttpPost(
-            this.baseUri.toString().concat("/prune")
-        );
-        try {
-            this.client.execute(
-                prune,
-                new MatchStatus(prune.getURI(), HttpStatus.SC_OK)
-            );
-        } finally {
-            prune.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Reader save() throws IOException, UnexpectedResponseException {
-        final Reader tarball;
-        final StringJoiner names = new StringJoiner(",");
-        for(final Image img : this) {
-            names.add(img.getString("Id"));
-        }
-        if(names.toString().isEmpty()) {
-            tarball = new InputStreamReader(
-                new ByteArrayInputStream(new byte[]{})
-            );
-        } else {
-            final HttpGet save = new HttpGet(
-                new UncheckedUriBuilder(this.baseUri.toString().concat("/get"))
-                    .addParameter("names", names.toString())
-                    .build()
-            );
-            tarball = this.client.execute(
-                save,
-                new ReadStream(
-                    new MatchStatus(save.getURI(), HttpStatus.SC_OK)
-                )
-            );
-        }
-        return tarball;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public Docker docker() {
-        return this.docker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -212,7 +113,7 @@ abstract class RtImages implements Images {
      * @return HttpClient.
      */
     HttpClient client() {
-        return this.client;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,6 +121,6 @@ abstract class RtImages implements Images {
      * @return URI.
      */
     URI baseUri() {
-        return this.baseUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

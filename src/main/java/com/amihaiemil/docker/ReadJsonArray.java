@@ -53,11 +53,7 @@ final class ReadJsonArray implements ResponseHandler<JsonArray> {
     }
 
     @Override
-    public JsonArray handleResponse(final HttpResponse httpResponse)
-        throws IOException {
-        final HttpResponse resp = this.other.handleResponse(httpResponse);
-        return Json.createReader(
-            resp.getEntity().getContent()
-        ).readArray();
+    public JsonArray handleResponse(final HttpResponse httpResponse) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

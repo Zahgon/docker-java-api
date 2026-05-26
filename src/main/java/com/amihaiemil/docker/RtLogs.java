@@ -53,12 +53,12 @@ final class RtLogs implements Logs {
      * Container which owns these logs.
      */
     private final Container owner;
-    
+
     /**
      * Apache HttpClient which sends the requests.
      */
     private final HttpClient client;
-    
+
     /**
      * Base URI.
      */
@@ -68,7 +68,7 @@ final class RtLogs implements Logs {
      * Map of additional parameters.
      */
     private final Map<String, String> options;
-    
+
     /**
      * Ctor.
      * @param owner Container which has these logs.
@@ -87,8 +87,7 @@ final class RtLogs implements Logs {
      * @param options Map of additional Http parameters.
      * @checkstyle ParameterNumber (3 lines)
      */
-    private RtLogs(final Container owner, final HttpClient client,
-                   final URI baseUri, final Map<String, String> options) {
+    private RtLogs(final Container owner, final HttpClient client, final URI baseUri, final Map<String, String> options) {
         this.owner = owner;
         this.client = client;
         this.baseUri = baseUri;
@@ -97,90 +96,31 @@ final class RtLogs implements Logs {
 
     @Override
     public String fetch() throws IOException, UnexpectedResponseException {
-        final HttpGet fetch = new HttpGet(
-            new UncheckedUriBuilder(this.baseUri.toString())
-                .addParameter("stdout",
-                    this.options.getOrDefault("stdout", "true")
-                )
-                .addParameter("stderr",
-                    this.options.getOrDefault("stderr", "true")
-                )
-                .build()
-        );
-        try {
-            return this.client.execute(
-                fetch,
-                new ReadLogString(
-                    new MatchStatus(
-                        fetch.getURI(),
-                        HttpStatus.SC_OK
-                    )
-                )
-            );
-        } finally {
-            fetch.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Reader follow()
-        throws IOException, UnexpectedResponseException {
-        final HttpGet follow = new HttpGet(
-            new UncheckedUriBuilder(this.baseUri.toString())
-                .addParameter("follow", "true")
-                .addParameter("stdout",
-                    this.options.getOrDefault("stdout", "true")
-                )
-                .addParameter("stderr",
-                    this.options.getOrDefault("stderr", "true")
-                )
-                .build()
-        );
-        return this.client.execute(
-            follow,
-            new ReadStream(
-                new MatchStatus(
-                    follow.getURI(),
-                    HttpStatus.SC_OK
-                )
-            )
-        );
+    public Reader follow() throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Logs stdout() throws IOException, UnexpectedResponseException {
-        final Map<String, String> params = new HashMap<>();
-        params.putAll(this.options);
-        params.put("stdout", "true");
-        params.put("stderr", "false");
-        return new RtLogs(this.owner, this.client, this.baseUri, params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Logs stderr() throws IOException, UnexpectedResponseException {
-        final Map<String, String> params = new HashMap<>();
-        params.putAll(this.options);
-        params.put("stdout", "false");
-        params.put("stderr", "true");
-        return new RtLogs(this.owner, this.client, this.baseUri, params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Container container() {
-        return this.owner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        try {
-            return this.fetch();
-        } catch (final IOException ex) {
-            throw new IllegalStateException(
-                "IOException when fetching the logs of Container "
-                + this.owner.containerId(),
-                ex
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

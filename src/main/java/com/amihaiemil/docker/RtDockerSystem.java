@@ -28,7 +28,6 @@ package com.amihaiemil.docker;
 import org.apache.http.HttpStatus;
 import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.HttpGet;
-
 import java.io.IOException;
 import java.net.URI;
 
@@ -62,33 +61,14 @@ final class RtDockerSystem implements DockerSystem {
      * @param baseUri Base URI, ending with /system.
      * @param dkr The Docker engine.
      */
-    RtDockerSystem(
-        final HttpClient client, final URI baseUri, final Docker dkr
-    ) {
+    RtDockerSystem(final HttpClient client, final URI baseUri, final Docker dkr) {
         this.client = client;
         this.baseUri = baseUri;
         this.docker = dkr;
     }
 
     @Override
-    public DiskSpaceInfo diskUsage()
-        throws IOException, UnexpectedResponseException {
-        final HttpGet init = new HttpGet(this.baseUri.toString() + "/df");
-        try {
-            return new SystemDiskSpaceInfo(
-                this.client.execute(
-                    init,
-                    new ReadJsonObject(
-                        new MatchStatus(
-                            init.getURI(),
-                            HttpStatus.SC_OK
-                        )
-                    )
-                )
-            );
-        } finally {
-            init.releaseConnection();
-        }
+    public DiskSpaceInfo diskUsage() throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

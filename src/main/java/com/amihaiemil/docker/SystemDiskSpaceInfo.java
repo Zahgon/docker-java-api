@@ -33,8 +33,7 @@ import javax.json.JsonObject;
  * @author Boris Kuzmic (boris.kuzmic@gmail.com)
  * @since 0.0.6
  */
-final class SystemDiskSpaceInfo extends JsonResource
-        implements DiskSpaceInfo {
+final class SystemDiskSpaceInfo extends JsonResource implements DiskSpaceInfo {
 
     /**
      * Ctor.
@@ -46,28 +45,21 @@ final class SystemDiskSpaceInfo extends JsonResource
 
     @Override
     public Long images() {
-        return this.getJsonNumber("LayersSize").longValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Long containers() {
-        JsonArray containers = this.getJsonArray("Containers");
-        return containers.stream().map(JsonObject.class::cast)
-                .mapToLong(c -> c.getJsonNumber("SizeRootFs").longValue())
-                .sum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Long volumes() {
-        JsonArray volumes = this.getJsonArray("Volumes");
-        return volumes.stream().map(JsonObject.class::cast)
-                .mapToLong(v -> v.getJsonObject("UsageData")
-                        .getJsonNumber("Size").longValue())
-                .sum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Long totalSpace() {
-        return this.images() + this.containers() + this.volumes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

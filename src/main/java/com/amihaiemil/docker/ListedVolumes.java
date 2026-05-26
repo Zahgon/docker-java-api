@@ -67,46 +67,13 @@ final class ListedVolumes extends RtVolumes {
      * @param filters Volume filters.
      * @checkstyle ParameterNumber (3 lines)
      */
-    ListedVolumes(final HttpClient client, final URI uri,
-        final Docker dkr, final Map<String, Iterable<String>> filters) {
+    ListedVolumes(final HttpClient client, final URI uri, final Docker dkr, final Map<String, Iterable<String>> filters) {
         super(client, uri, dkr);
         this.filters = filters;
     }
 
     @Override
     public Iterator<Volume> iterator() {
-        final FilteredUriBuilder uri = new FilteredUriBuilder(
-            new UncheckedUriBuilder(super.baseUri().toString()), this.filters
-        );
-        final HttpGet get = new HttpGet(uri.build());
-        try {
-            return super.client().execute(
-                get,
-                new ReadJsonObject(
-                    new MatchStatus(get.getURI(), HttpStatus.SC_OK)
-                )
-            ).getJsonArray("Volumes").stream()
-                .map(json -> (JsonObject) json)
-                .map(
-                    volume -> (Volume) new RtVolume(
-                        volume,
-                        super.client(),
-                        URI.create(
-                            String.format("%s/%s",
-                                super.baseUri().toString(),
-                                volume.getString("Name")
-                            )
-                        ),
-                        super.docker()
-                    )
-                ).collect(Collectors.toList())
-                .iterator();
-        } catch (final IOException err) {
-            throw new RuntimeException(
-                String.format("Error executing GET on %s", super.baseUri())
-            );
-        } finally {
-            get.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

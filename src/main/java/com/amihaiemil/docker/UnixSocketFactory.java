@@ -44,6 +44,7 @@ import org.apache.http.protocol.HttpContext;
  * @checkstyle ParameterNumber (100 lines)
  */
 public final class UnixSocketFactory implements ConnectionSocketFactory {
+
     /**
      * File pointing to the unix socket.
      */
@@ -59,18 +60,11 @@ public final class UnixSocketFactory implements ConnectionSocketFactory {
 
     @Override
     public Socket createSocket(final HttpContext context) throws IOException {
-        return UnixSocketChannel.open().socket();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Socket connectSocket(final int connectTimeout, final Socket socket,
-        final HttpHost host, final InetSocketAddress remoteAddress,
-        final InetSocketAddress localAddress, final HttpContext context)
-        throws IOException {
-        socket.setSoTimeout(connectTimeout);
-        socket.getChannel().connect(
-            new UnixSocketAddress(this.unixSocket)
-        );
-        return socket;
+    public Socket connectSocket(final int connectTimeout, final Socket socket, final HttpHost host, final InetSocketAddress remoteAddress, final InetSocketAddress localAddress, final HttpContext context) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

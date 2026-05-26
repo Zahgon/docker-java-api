@@ -29,7 +29,6 @@ import java.io.IOException;
 import java.net.URI;
 import javax.json.Json;
 import javax.json.JsonObject;
-
 import org.apache.http.HttpStatus;
 import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.HttpDelete;
@@ -68,10 +67,7 @@ final class RtNetwork extends JsonResource implements Network {
      * @param dkr The docker entry point.
      * @checkstyle ParameterNumber (5 lines)
      */
-    RtNetwork(
-        final JsonObject rep, final HttpClient client,
-        final URI uri, final Docker dkr
-    ) {
+    RtNetwork(final JsonObject rep, final HttpClient client, final URI uri, final Docker dkr) {
         super(rep);
         this.client = client;
         this.baseUri = uri;
@@ -79,78 +75,22 @@ final class RtNetwork extends JsonResource implements Network {
     }
 
     @Override
-    public JsonObject inspect()
-        throws IOException, UnexpectedResponseException {
-        return new Inspection(this.client, this.baseUri.toString());
+    public JsonObject inspect() throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() throws IOException, UnexpectedResponseException {
-        final UncheckedUriBuilder uri = new UncheckedUriBuilder(
-            this.baseUri.toString()
-        );
-        final HttpDelete delete = new HttpDelete(
-            uri.build()
-        );
-        try {
-            this.client.execute(
-                delete,
-                new MatchStatus(delete.getURI(), HttpStatus.SC_NO_CONTENT)
-            );
-        } finally {
-            delete.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void connect(final String containerId)
-        throws IOException, UnexpectedResponseException {
-        final UncheckedUriBuilder uri = new UncheckedUriBuilder(
-            this.baseUri.toString() + "/connect"
-        );
-        final HttpPost post = new HttpPost(
-            uri.build()
-        );
-        post.setEntity(
-            new StringEntity(
-                Json.createObjectBuilder().add("Container", containerId)
-                .build().toString()
-            )
-        );
-        try {
-            this.client.execute(
-                post,
-                new MatchStatus(post.getURI(), HttpStatus.SC_OK)
-            );
-        } finally {
-            post.releaseConnection();
-        }
+    public void connect(final String containerId) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void disconnect(final String containerId)
-        throws IOException, UnexpectedResponseException {
-        final UncheckedUriBuilder uri = new UncheckedUriBuilder(
-            this.baseUri.toString() + "/disconnect"
-        );
-        final HttpPost post = new HttpPost(
-            uri.build()
-        );
-        post.setEntity(
-            new StringEntity(
-                Json.createObjectBuilder()
-                .add("Container", containerId)
-                .add("Force", "true")
-                .build().toString()
-            )
-        );
-        try {
-            this.client.execute(
-                post,
-                new MatchStatus(post.getURI(), HttpStatus.SC_OK)
-            );
-        } finally {
-            post.releaseConnection();
-        }
+    public void disconnect(final String containerId) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

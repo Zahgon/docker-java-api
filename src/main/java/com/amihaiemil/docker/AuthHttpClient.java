@@ -43,10 +43,12 @@ import org.apache.http.protocol.HttpContext;
  * @since 0.0.1
  */
 final class AuthHttpClient implements HttpClient {
+
     /**
      * The decorated HttpClient.
      */
     private final HttpClient origin;
+
     /**
      * The authentication to inject into requests.
      */
@@ -64,80 +66,52 @@ final class AuthHttpClient implements HttpClient {
 
     @Override
     public HttpParams getParams() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ClientConnectionManager getConnectionManager() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public HttpResponse execute(final HttpUriRequest request)
-        throws IOException {
-        if (!request.containsHeader(this.authentication.headerName())) {
-            request.setHeader(
-                this.authentication.headerName(),
-                this.authentication.encoded()
-            );
-        }
-        return this.origin.execute(request);
+    public HttpResponse execute(final HttpUriRequest request) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public HttpResponse execute(
-        final HttpUriRequest request, final HttpContext context
-    ) throws IOException {
-        throw new UnsupportedOperationException();
+    public HttpResponse execute(final HttpUriRequest request, final HttpContext context) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public HttpResponse execute(
-        final HttpHost target, final HttpRequest request
-    ) throws IOException {
-        throw new UnsupportedOperationException();
+    public HttpResponse execute(final HttpHost target, final HttpRequest request) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public HttpResponse execute(
-        final HttpHost target, final HttpRequest request,
-        final HttpContext context
-    ) throws IOException {
-        throw new UnsupportedOperationException();
+    public HttpResponse execute(final HttpHost target, final HttpRequest request, final HttpContext context) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <T> T execute(
-        final HttpUriRequest request,
-        final ResponseHandler<? extends T> responseHandler
-    ) throws IOException {
-        throw new UnsupportedOperationException();
+    public <T> T execute(final HttpUriRequest request, final ResponseHandler<? extends T> responseHandler) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <T> T execute(
-        final HttpUriRequest request,
-        final ResponseHandler<? extends T> responseHandler,
-        final HttpContext context
-    ) throws IOException {
-        throw new UnsupportedOperationException();
+    public <T> T execute(final HttpUriRequest request, final ResponseHandler<? extends T> responseHandler, final HttpContext context) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <T> T execute(
-        final HttpHost target, final HttpRequest request,
-        final ResponseHandler<? extends T> responseHandler
-    ) throws IOException {
-        throw new UnsupportedOperationException();
+    public <T> T execute(final HttpHost target, final HttpRequest request, final ResponseHandler<? extends T> responseHandler) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // @checkstyle ParameterNumber (5 lines)
     @Override
-    public <T> T execute(
-        final HttpHost target, final HttpRequest request,
-        final ResponseHandler<? extends T> responseHandler,
-        final HttpContext context
-    ) throws IOException {
-        throw new UnsupportedOperationException();
+    public <T> T execute(final HttpHost target, final HttpRequest request, final ResponseHandler<? extends T> responseHandler, final HttpContext context) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -26,7 +26,6 @@
 package com.amihaiemil.docker;
 
 import org.apache.http.client.HttpClient;
-
 import java.net.URI;
 
 /**
@@ -36,6 +35,7 @@ import java.net.URI;
  * @since 0.0.12
  */
 final class RtExecs implements Execs {
+
     /**
      * Apache HttpClient which sends the requests.
      */
@@ -66,15 +66,11 @@ final class RtExecs implements Execs {
 
     @Override
     public Exec get(final String execId) {
-        return new RtExec(
-            this.client,
-            URI.create(this.baseUri.toString() + "/" + execId),
-            this.docker
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Docker docker() {
-        return this.docker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

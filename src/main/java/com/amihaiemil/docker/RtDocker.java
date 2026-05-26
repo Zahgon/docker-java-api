@@ -62,126 +62,66 @@ abstract class RtDocker implements Docker {
 
     @Override
     public final boolean ping() throws IOException {
-        final HttpGet ping = new HttpGet(this.baseUri.toString() + "/_ping");
-        final HttpResponse response = this.client.execute(ping);
-        ping.releaseConnection();
-        return response.getStatusLine().getStatusCode() == HttpStatus.SC_OK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Events events() {
-        return new RtEvents(
-            this.client,
-            URI.create(this.baseUri.toString() + "/events"),
-            this
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Containers containers() {
-        return new ListedContainers(
-            this.client,
-            URI.create(this.baseUri.toString() + "/containers"),
-            this
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Images images() {
-        return new ListedImages(
-            this.client,
-            URI.create(this.baseUri.toString() + "/images"),
-            this
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Networks networks() {
-        return new ListedNetworks(
-            this.client,
-            URI.create(this.baseUri.toString() + "/networks"),
-            this
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Volumes volumes() {
-        return new ListedVolumes(
-            this.client,
-            URI.create(this.baseUri.toString() + "/volumes"),
-            this
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Execs execs() {
-        return new RtExecs(
-            this.client,
-            URI.create(this.baseUri.toString() + "/exec"),
-            this
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Swarm swarm() {
-        return new RtSwarm(
-            this.client,
-            URI.create(this.baseUri.toString().concat("/swarm")),
-            this
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public DockerSystem system() {
-        return new RtDockerSystem(
-            this.client,
-            URI.create(this.baseUri.toString().concat("/system")),
-            this
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public Plugins plugins() {
-        throw new UnsupportedOperationException(
-            String.join(" ",
-                "Plugins API is not yet implemented.",
-                "If you can contribute please",
-                "do it here: https://www.github.com/amihaiemil/docker-java-api"
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Version version() throws IOException {
-        final String versionUri = this.baseUri.toString() + "/version";
-        return new RtVersion(
-            this.client,
-            URI.create(versionUri),
-            this
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Info info() throws IOException {
-        final HttpGet info = new HttpGet(this.baseUri.toString() + "/info");
-        try {
-            return new RtInfo(
-                this.client.execute(
-                    info,
-                    new ReadJsonObject(
-                        new MatchStatus(info.getURI(), HttpStatus.SC_OK)
-                    )
-                ),
-                this
-            );
-        } finally {
-            info.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HttpClient httpClient() {
-        return this.client;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -71,80 +71,23 @@ abstract class RtPlugins implements Plugins {
     }
 
     @Override
-    public void create(final String name, final String directory)
-        throws IOException, UnexpectedResponseException {
-        final HttpPost create =
-            new HttpPost(
-                String.format("%s/%s?name=%s",
-                    this.baseUri.toString(),
-                    "create",
-                    name
-                )
-            );
-        try {
-            create.setEntity(
-                new StringEntity(directory)
-            );
-            this.client.execute(
-                create,
-                new MatchStatus(
-                    create.getURI(),
-                    HttpStatus.SC_NO_CONTENT
-                )
-            );
-        } finally {
-            create.releaseConnection();
-        }
+    public void create(final String name, final String directory) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void pullAndInstall(final String remote, final String name,
-                               final JsonArray properties)
-        throws IOException, UnexpectedResponseException {
-        final HttpPost pull =
-            new HttpPost(
-                new UncheckedUriBuilder(this.baseUri.toString().concat("/pull"))
-                    .addParameter("remote", remote)
-                    .addParameter("name", name)
-                    .build()
-            );
-        try {
-            pull.setEntity(
-                new StringEntity(properties.toString())
-            );
-            this.client.execute(
-                pull,
-                new MatchStatus(
-                    pull.getURI(),
-                    HttpStatus.SC_NO_CONTENT
-                )
-            );
-        } finally {
-            pull.releaseConnection();
-        }
+    public void pullAndInstall(final String remote, final String name, final JsonArray properties) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Iterator<PluginPrivilege> privileges(final String remote)
-        throws IOException, UnexpectedResponseException {
-        final UncheckedUriBuilder uri =
-            new UncheckedUriBuilder(
-                this.baseUri.toString().concat("/privileges")
-            ).addParameter("remote", remote);
-
-        return new ResourcesIterator<>(
-            this.client,
-            new HttpGet(
-                uri.build()
-            ),
-            PluginPrivilege::new
-        );
+    public Iterator<PluginPrivilege> privileges(final String remote) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public Docker docker() {
-        return this.docker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,7 +95,7 @@ abstract class RtPlugins implements Plugins {
      * @return HttpClient.
      */
     HttpClient client() {
-        return this.client;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,6 +103,6 @@ abstract class RtPlugins implements Plugins {
      * @return URI.
      */
     URI baseUri() {
-        return this.baseUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

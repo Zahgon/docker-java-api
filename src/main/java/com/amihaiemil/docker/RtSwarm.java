@@ -42,6 +42,7 @@ import org.apache.http.entity.StringEntity;
  * @since 0.0.1
  */
 final class RtSwarm implements Swarm {
+
     /**
      * Apache HttpClient which sends the requests.
      */
@@ -56,7 +57,7 @@ final class RtSwarm implements Swarm {
      * Docker engine.
      */
     private Docker docker;
-    
+
     /**
      * Ctor.
      * @param client Given HTTP Client.
@@ -71,59 +72,26 @@ final class RtSwarm implements Swarm {
 
     @Override
     public JsonObject inspect() throws IOException {
-        return new Inspection(this.client, this.baseUri.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String init(final String listenAddress) throws IOException {
-        return this.init(
-            Json.createObjectBuilder()
-                .add("ListenAddr", listenAddress)
-                .add("ForceNewCluster", false)
-                .build()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String init(final JsonObject spec) throws IOException {
-        final HttpPost init = new HttpPost(this.baseUri.toString() + "/init");
-        try {
-            init.setEntity(
-                new StringEntity(
-                    spec.toString(), ContentType.APPLICATION_JSON
-                )
-            );
-            return this.client.execute(
-                init,
-                new ReadString(
-                    new MatchStatus(
-                        init.getURI(),
-                        HttpStatus.SC_OK
-                    )
-                )
-            );
-        } finally {
-            init.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void leave(final boolean force) throws IOException {
-        final HttpPost leave = new HttpPost(
-            this.baseUri.toString() + "/leave?force=" + String.valueOf(force)
-        );
-        try {
-            this.client.execute(
-                leave,
-                new MatchStatus(leave.getURI(), HttpStatus.SC_OK)
-            );
-        } finally {
-            leave.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Docker docker() {
-        return this.docker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

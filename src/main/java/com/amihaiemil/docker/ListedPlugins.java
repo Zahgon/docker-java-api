@@ -62,34 +62,13 @@ final class ListedPlugins extends RtPlugins {
      * @param filters The Plugin filter.
      * @checkstyle ParameterNumber (3 lines)
      */
-    ListedPlugins(final HttpClient client, final URI uri, final Docker dkr,
-                  final Map<String, Iterable<String>> filters) {
+    ListedPlugins(final HttpClient client, final URI uri, final Docker dkr, final Map<String, Iterable<String>> filters) {
         super(client, uri, dkr);
         this.filters = filters;
     }
 
     @Override
     public Iterator<Plugin> iterator() {
-        final FilteredUriBuilder uri = new FilteredUriBuilder(
-            new UncheckedUriBuilder(super.baseUri().toString()), this.filters
-        );
-        return new ResourcesIterator<>(
-            super.client(),
-            new HttpGet(
-                uri.build()
-            ),
-            plugin -> new RtPlugin(
-                plugin,
-                super.client(),
-                URI.create(
-                    String.format("%s/%s",
-                        super.baseUri().toString(),
-                        plugin.getString("Name")
-                    )
-                ),
-                super.docker()
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

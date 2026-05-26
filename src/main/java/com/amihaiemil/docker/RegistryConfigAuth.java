@@ -54,11 +54,8 @@ public final class RegistryConfigAuth implements Auth {
      * @param user The username.
      * @param pwd The user's password.
      */
-    public RegistryConfigAuth(final URI registry, final String user,
-                              final String pwd) {
-        this(registry, Json.createObjectBuilder()
-            .add("username", user)
-            .add("password", pwd).build());
+    public RegistryConfigAuth(final URI registry, final String user, final String pwd) {
+        this(registry, Json.createObjectBuilder().add("username", user).add("password", pwd).build());
     }
 
     /**
@@ -67,9 +64,7 @@ public final class RegistryConfigAuth implements Auth {
      * @param identityToken The Identity Token.
      */
     public RegistryConfigAuth(final URI registry, final String identityToken) {
-        this(registry, Json.createObjectBuilder()
-            .add("identitytoken", identityToken)
-            .build());
+        this(registry, Json.createObjectBuilder().add("identitytoken", identityToken).build());
     }
 
     /**
@@ -91,17 +86,11 @@ public final class RegistryConfigAuth implements Auth {
 
     @Override
     public String headerName() {
-        return "X-Registry-Config";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String encoded() {
-        final JsonObjectBuilder bldr = Json.createObjectBuilder();
-        this.registries.forEach(
-            (registry, value) -> bldr.add(registry.toString(), value)
-        );
-        return Base64.getEncoder().encodeToString(
-            bldr.build().toString().getBytes(StandardCharsets.UTF_8)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

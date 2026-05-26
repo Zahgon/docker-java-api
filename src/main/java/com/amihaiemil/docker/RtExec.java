@@ -26,7 +26,6 @@
 package com.amihaiemil.docker;
 
 import org.apache.http.client.HttpClient;
-
 import javax.json.JsonObject;
 import java.io.IOException;
 import java.net.URI;
@@ -38,6 +37,7 @@ import java.net.URI;
  * @since 0.0.12
  */
 final class RtExec implements Exec {
+
     /**
      * Apache HttpClient which sends the requests.
      */
@@ -67,9 +67,7 @@ final class RtExec implements Exec {
     }
 
     @Override
-    public JsonObject inspect()
-        throws IOException, UnexpectedResponseException {
-        return new Inspection(this.client, this.baseUri.toString() + "/json");
+    public JsonObject inspect() throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

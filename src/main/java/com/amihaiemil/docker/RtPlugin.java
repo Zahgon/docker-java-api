@@ -68,10 +68,7 @@ final class RtPlugin extends JsonResource implements Plugin {
      * @param dkr The docker entry point.
      * @checkstyle ParameterNumber (5 lines)
      */
-    RtPlugin(
-        final JsonObject rep, final HttpClient client,
-        final URI uri, final Docker dkr
-    ) {
+    RtPlugin(final JsonObject rep, final HttpClient client, final URI uri, final Docker dkr) {
         super(rep);
         this.client = client;
         this.uri = uri;
@@ -79,124 +76,32 @@ final class RtPlugin extends JsonResource implements Plugin {
     }
 
     @Override
-    public JsonObject inspect()
-        throws IOException, UnexpectedResponseException {
-        return new Inspection(this.client,
-            String.format("%s/%s", this.uri.toString(), "json"));
+    public JsonObject inspect() throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void enable() throws IOException, UnexpectedResponseException {
-        final HttpPost enable =
-            new HttpPost(
-                String.format("%s/%s", this.uri.toString(), "enable")
-            );
-        try {
-            this.client.execute(
-                enable,
-                new MatchStatus(
-                    enable.getURI(),
-                    HttpStatus.SC_OK
-                )
-            );
-        } finally {
-            enable.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void disable() throws IOException, UnexpectedResponseException {
-        final HttpPost disable =
-            new HttpPost(
-                String.format("%s/%s", this.uri.toString(), "disable")
-            );
-        try {
-            this.client.execute(
-                disable,
-                new MatchStatus(
-                    disable.getURI(),
-                    HttpStatus.SC_OK
-                )
-            );
-        } finally {
-            disable.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void upgrade(final String remote, final JsonArray properties)
-        throws IOException, UnexpectedResponseException {
-        final HttpPost upgrade =
-            new HttpPost(
-                new UncheckedUriBuilder(this.uri.toString().concat("/upgrade"))
-                    .addParameter("remote", remote)
-                    .build()
-            );
-        try {
-            upgrade.setEntity(
-                new StringEntity(
-                    properties.toString(), ContentType.APPLICATION_JSON
-                )
-            );
-            this.client.execute(
-                upgrade,
-                new MatchStatus(
-                    upgrade.getURI(),
-                    HttpStatus.SC_NO_CONTENT
-                )
-            );
-        } finally {
-            upgrade.releaseConnection();
-        }
+    public void upgrade(final String remote, final JsonArray properties) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void push() throws IOException, UnexpectedResponseException {
-        final HttpPost push =
-            new HttpPost(
-                String.format("%s/%s", this.uri.toString(), "push")
-            );
-        try {
-            this.client.execute(
-                push,
-                new MatchStatus(
-                    push.getURI(),
-                    HttpStatus.SC_OK
-                )
-            );
-        } finally {
-            push.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void configure(final Map<String, String> options)
-        throws IOException, UnexpectedResponseException {
-        final JsonArrayBuilder json = Json.createArrayBuilder();
-        if (options != null) {
-            options.forEach(
-                (key, value) -> json.add(String.format("%s=%s", key, value))
-            );
-        }
-        final HttpPost upgrade =
-            new HttpPost(
-                String.format("%s/%s", this.uri.toString(), "set")
-            );
-        try {
-            upgrade.setEntity(
-                new StringEntity(
-                    json.build().toString(), ContentType.APPLICATION_JSON
-                )
-            );
-            this.client.execute(
-                upgrade,
-                new MatchStatus(
-                    upgrade.getURI(),
-                    HttpStatus.SC_NO_CONTENT
-                )
-            );
-        } finally {
-            upgrade.releaseConnection();
-        }
+    public void configure(final Map<String, String> options) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

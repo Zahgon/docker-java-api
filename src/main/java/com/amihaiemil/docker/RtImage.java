@@ -41,6 +41,7 @@ import org.apache.http.client.methods.HttpPost;
  * @since 0.0.1
  */
 final class RtImage extends JsonResource implements Image {
+
     /**
      * Apache HttpClient which sends the requests.
      */
@@ -64,10 +65,7 @@ final class RtImage extends JsonResource implements Image {
      * @param dkr The docker entry point.
      * @checkstyle ParameterNumber (5 lines)
      */
-    RtImage(
-        final JsonObject rep, final HttpClient client,
-        final URI uri, final Docker dkr
-    ) {
+    RtImage(final JsonObject rep, final HttpClient client, final URI uri, final Docker dkr) {
         super(rep);
         this.client = client;
         this.baseUri = uri;
@@ -75,72 +73,32 @@ final class RtImage extends JsonResource implements Image {
     }
 
     @Override
-    public JsonObject inspect()
-        throws IOException, UnexpectedResponseException {
-        return new Inspection(this.client, this.baseUri.toString() + "/json");
+    public JsonObject inspect() throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterable<Image> history() {
-        return () -> new ResourcesIterator<>(
-            this.client,
-            new HttpGet(this.baseUri.toString().concat("/history")),
-            json -> new RtImage(
-                json,
-                this.client,
-                this.baseUri,
-                this.docker
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void delete() throws IOException, UnexpectedResponseException {
-        final HttpDelete delete = new HttpDelete(this.baseUri);
-        try {
-            this.client.execute(
-                delete,
-                new MatchStatus(delete.getURI(), HttpStatus.SC_OK)
-            );
-        } finally {
-            delete.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void tag(
-        final String repo, final String name
-    ) throws IOException, UnexpectedResponseException {
-        final HttpPost tag = new HttpPost(
-            new UncheckedUriBuilder(
-                this.baseUri.toString() + "/tag"
-            ).addParameter("repo", repo)
-            .addParameter("tag", name)
-            .build()
-        );
-        try {
-            this.client.execute(
-                tag,
-                new MatchStatus(tag.getURI(), HttpStatus.SC_CREATED)
-            );
-        } finally {
-            tag.releaseConnection();
-        }
+    public void tag(final String repo, final String name) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Container run() throws IOException, UnexpectedResponseException {
-        final Container container = this.docker.containers().create(
-            this.baseUri.getPath().substring(
-                this.baseUri.getPath().lastIndexOf('/') + 1
-            )
-        );
-        container.start();
-        return container;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public Docker docker() {
-        return this.docker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

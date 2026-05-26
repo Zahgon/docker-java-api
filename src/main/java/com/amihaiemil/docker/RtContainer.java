@@ -69,10 +69,7 @@ final class RtContainer extends JsonResource implements Container {
      * @param dkr Docker where this Container came from.
      * @checkstyle ParameterNumber (5 lines)
      */
-    RtContainer(
-        final JsonObject rep, final HttpClient client,
-        final URI baseUri, final Docker dkr
-    ) {
+    RtContainer(final JsonObject rep, final HttpClient client, final URI baseUri, final Docker dkr) {
         super(rep);
         this.client = client;
         this.baseUri = baseUri;
@@ -81,199 +78,76 @@ final class RtContainer extends JsonResource implements Container {
 
     @Override
     public JsonObject inspect() throws IOException {
-        return new Inspection(this.client, this.baseUri.toString() + "/json");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void start() throws IOException {
-        final HttpPost start = new HttpPost(
-            this.baseUri.toString() + "/start"
-        );
-        try {
-            this.client.execute(
-                start,
-                new MatchStatus(start.getURI(), HttpStatus.SC_NO_CONTENT)
-            );
-        } finally {
-            start.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String containerId() {
-        return this.getString("Id");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() throws IOException {
-        final HttpPost stop = new HttpPost(
-            this.baseUri.toString() + "/stop"
-        );
-        try {
-            this.client.execute(
-                stop,
-                new MatchStatus(stop.getURI(), HttpStatus.SC_NO_CONTENT)
-            );
-        } finally {
-            stop.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void kill() throws IOException, UnexpectedResponseException {
-        final HttpPost kill = new HttpPost(
-            this.baseUri.toString() + "/kill"
-        );
-        try {
-            this.client.execute(
-                kill,
-                new MatchStatus(kill.getURI(), HttpStatus.SC_NO_CONTENT)
-            );
-        } finally {
-            kill.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void restart() throws IOException, UnexpectedResponseException {
-        final HttpPost restart = new HttpPost(
-            this.baseUri.toString() + "/restart"
-        );
-        try {
-            this.client.execute(
-                restart,
-                new MatchStatus(restart.getURI(), HttpStatus.SC_NO_CONTENT)
-            );
-        } finally {
-            restart.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void rename(final String name)
-        throws IOException, UnexpectedResponseException {
-        final HttpPost rename = new HttpPost(
-            this.baseUri.toString() + "/rename?name=" + name
-        );
-        try {
-            this.client.execute(
-                rename,
-                new MatchStatus(rename.getURI(), HttpStatus.SC_NO_CONTENT)
-            );
-        } finally {
-            rename.releaseConnection();
-        }
+    public void rename(final String name) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove() throws IOException, UnexpectedResponseException {
-        this.remove(false, false, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void remove(
-        final boolean volumes, final boolean force, final boolean link
-    ) throws IOException, UnexpectedResponseException {
-        final HttpDelete remove  = new HttpDelete(
-            new UncheckedUriBuilder(this.baseUri.toString())
-                .addParameter("v", String.valueOf(volumes))
-                .addParameter("force", String.valueOf(force))
-                .addParameter("link", String.valueOf(link))
-                .build()
-        );
-        try {
-            this.client.execute(
-                remove,
-                new MatchStatus(remove.getURI(), HttpStatus.SC_NO_CONTENT)
-            );
-        } finally {
-            remove.releaseConnection();
-        }
+    public void remove(final boolean volumes, final boolean force, final boolean link) throws IOException, UnexpectedResponseException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Logs logs() {
-        return new RtLogs(
-            this, this.client, URI.create(this.baseUri.toString() + "/logs")
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Docker docker() {
-        return this.docker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void pause() throws IOException {
-        final HttpPost pause = new HttpPost(
-                this.baseUri.toString() + "/pause"
-        );
-        try {
-            this.client.execute(
-                    pause,
-                    new MatchStatus(pause.getURI(), HttpStatus.SC_NO_CONTENT)
-            );
-        } finally {
-            pause.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unpause() throws IOException {
-        final HttpPost unpause = new HttpPost(
-                this.baseUri.toString() + "/unpause"
-        );
-        try {
-            this.client.execute(
-                    unpause,
-                    new MatchStatus(unpause.getURI(), HttpStatus.SC_NO_CONTENT)
-            );
-        } finally {
-            unpause.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int waitOn(final String state) throws IOException {
-        UncheckedUriBuilder urib = new UncheckedUriBuilder(
-            this.baseUri.toString().concat("/wait")
-        );
-        if(!(null == state || state.isEmpty())){
-            urib.addParameter("condition", state);
-        }
-
-        final HttpPost waiter = new HttpPost(urib.build());
-        try {
-            final JsonObject json = this.client.execute(
-                waiter,
-                new ReadJsonObject(
-                    new MatchStatus(waiter.getURI(), HttpStatus.SC_OK)
-                )
-            );
-            return json.getInt("StatusCode");
-        } finally {
-            waiter.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Exec exec(final JsonObject config) throws IOException {
-        final URI uri = new UncheckedUriBuilder(
-            this.baseUri.toString() + "/exec")
-            .build();
-        final HttpPost post = new HttpPost(uri);
-        try {
-            post.setEntity(new StringEntity(config.toString()));
-            post.setHeader(new BasicHeader("Content-Type", "application/json"));
-            final JsonObject json = this.client.execute(
-                post,
-                new ReadJsonObject(
-                    new MatchStatus(post.getURI(), HttpStatus.SC_CREATED)
-                )
-            );
-            return this.docker.execs().get(json.getString("Id"));
-        } finally {
-            post.releaseConnection();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

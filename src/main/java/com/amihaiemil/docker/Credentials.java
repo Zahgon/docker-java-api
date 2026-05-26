@@ -38,6 +38,7 @@ import javax.json.Json;
  * @since 0.0.1
  */
 public final class Credentials implements Auth {
+
     /**
      * The base64-encoded JSON structure holding the credentials.
      */
@@ -51,28 +52,17 @@ public final class Credentials implements Auth {
      * @param server Domain/IP without a protocol.
      * @checkstyle ParameterNumber (4 lines)
      */
-    public Credentials(
-        final String user, final String pwd,
-        final String email, final String server
-    ) {
-        this.encoded = () -> Base64.getEncoder().encodeToString(
-            Json.createObjectBuilder()
-                .add("username", user)
-                .add("password", pwd)
-                .add("email", email)
-                .add("serveraddress", server)
-                .build().toString()
-                .getBytes(StandardCharsets.UTF_8)
-        );
+    public Credentials(final String user, final String pwd, final String email, final String server) {
+        this.encoded = () -> Base64.getEncoder().encodeToString(Json.createObjectBuilder().add("username", user).add("password", pwd).add("email", email).add("serveraddress", server).build().toString().getBytes(StandardCharsets.UTF_8));
     }
 
     @Override
     public String headerName() {
-        return "X-Registry-Auth";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  
+
     @Override
     public String encoded() {
-        return this.encoded.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

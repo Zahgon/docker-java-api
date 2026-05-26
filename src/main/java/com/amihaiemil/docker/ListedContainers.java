@@ -28,7 +28,6 @@ package com.amihaiemil.docker;
 import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.utils.URIBuilder;
-
 import java.net.URI;
 import java.util.Collections;
 import java.util.HashMap;
@@ -42,10 +41,12 @@ import java.util.Map;
  * @since 0.0.11
  */
 final class ListedContainers extends RtContainers {
+
     /**
      * Container filters.
      */
     private final Map<String, Iterable<String>> filters;
+
     /**
      * Whether to request the size of containers (fields SizeRw and SizeRootFs).
      */
@@ -71,11 +72,7 @@ final class ListedContainers extends RtContainers {
      * @param withSize Size query flag
      * @checkstyle ParameterNumber (2 lines)
      */
-    ListedContainers(
-        final HttpClient client, final URI uri,
-        final Docker dkr, final Map<String, Iterable<String>> filters,
-        final boolean withSize
-    ) {
+    ListedContainers(final HttpClient client, final URI uri, final Docker dkr, final Map<String, Iterable<String>> filters, final boolean withSize) {
         super(client, uri, dkr);
         this.filters = filters;
         this.withSize = withSize;
@@ -83,80 +80,21 @@ final class ListedContainers extends RtContainers {
 
     @Override
     public Iterator<Container> iterator() {
-        final URIBuilder uriBuilder = new UncheckedUriBuilder(
-            super.baseUri().toString().concat("/json")
-        );
-        if (this.withSize) {
-            uriBuilder.addParameter("size", "true");
-        }
-        final FilteredUriBuilder uri = new FilteredUriBuilder(
-            uriBuilder,
-            this.filters);
-        
-        return new ResourcesIterator<>(
-            super.client(),
-            new HttpGet(uri.build()),
-            json -> new RtContainer(
-                json,
-                super.client(),
-                URI.create(
-                    super.baseUri().toString() + "/" + json.getString("Id")
-                ),
-                super.docker()
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Containers withSize(final boolean newWithSize) {
-        return new ListedContainers(
-            super.client(),
-            this.baseUri(),
-            this.docker(),
-            this.filters,
-            newWithSize
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<Container> all() {
-        final URIBuilder uriBuilder = new UncheckedUriBuilder(
-            super.baseUri().toString().concat("/json")
-        );
-        uriBuilder.addParameter("all", "true");
-        if (this.withSize) {
-            uriBuilder.addParameter("size", "true");
-        }
-        final FilteredUriBuilder uri = new FilteredUriBuilder(
-            uriBuilder,
-            this.filters);
-
-        return new ResourcesIterator<>(
-            super.client(),
-            new HttpGet(uri.build()),
-            json -> new RtContainer(
-                json,
-                super.client(),
-                URI.create(
-                    super.baseUri().toString() + "/" + json.getString("Id")
-                ),
-                super.docker()
-            )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Containers filter(final Map<String, Iterable<String>> newFilters) {
-        final Map<String, Iterable<String>> merged = new HashMap<>(
-            this.filters
-        );
-        merged.putAll(newFilters);
-        return new ListedContainers(
-            super.client(),
-            this.baseUri(),
-            this.docker(),
-            merged,
-            this.withSize
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

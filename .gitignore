@@ -14,3 +14,7 @@ bin/
 nb-configuration.xml
 .DS_Store
 /nbproject/
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/
